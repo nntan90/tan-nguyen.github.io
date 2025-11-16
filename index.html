@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tan Nguyen | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-color: #00BFFF; /* DeepSkyBlue - our new accent */
+        --bg-color: #0A0A14;
+        --card-bg-color: rgba(10, 25, 47, 0.85);
+      }
+      body {
+        background-color: var(--bg-color);
+        color: #E5E7EB; /* gray-200 */
+        font-family: 'Inter', sans-serif;
+        background-image: 
+          linear-gradient(rgba(0, 191, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 191, 255, 0.07) 1px, transparent 1px);
+        background-size: 35px 35px;
+        animation: pan-background 60s linear infinite;
+      }
+       @keyframes pan-background {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 100% 100%;
+        }
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-color); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00a8e6;
+      }
+      .blinking-cursor {
+        font-weight: 500;
+        color: var(--primary-color);
+        animation: 1s blink step-end infinite;
+      }
+      @keyframes blink {
+        from, to {
+          color: transparent;
+        }
+        50% {
+          color: var(--primary-color);
+        }
+      }
+      .cyber-card {
+        background: var(--card-bg-color);
+        border: 1px solid var(--primary-color);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.15);
+        backdrop-filter: blur(4px);
+      }
+      .glow-on-hover:hover {
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.4), 0 0 8px rgba(0, 191, 255, 0.6);
+      }
+       .text-glow {
+        text-shadow: 0 0 8px rgba(0, 191, 255, 0.7);
+      }
+       .glitch {
+        position: relative;
+        font-family: 'Share Tech Mono', monospace;
+        text-transform: uppercase;
+        color: #E5E7EB;
+      }
+      .glitch:before, .glitch:after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-color);
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+      .glitch:before {
+        left: -2px;
+        text-shadow: 2px 0 #ff00c1;
+        animation: glitch-anim-2 3s infinite linear alternate-reverse;
+      }
+      .glitch:after {
+        left: 2px;
+        text-shadow: -2px 0 var(--primary-color);
+        animation: glitch-anim-1 2s infinite linear alternate-reverse;
+      }
+      
+      @keyframes glitch-anim-1 {
+        0% { clip: rect(42px, 9999px, 44px, 0); }
+        5% { clip: rect(17px, 9999px, 94px, 0); }
+        10% { clip: rect(89px, 9999px, 86px, 0); }
+        15% { clip: rect(31px, 9999px, 5px, 0); }
+        20% { clip: rect(25px, 9999px, 73px, 0); }
+        25% { clip: rect(13px, 9999px, 58px, 0); }
+        30% { clip: rect(87px, 9999px, 99px, 0); }
+        35% { clip: rect(1px, 9999px, 47px, 0); }
+        40% { clip: rect(64px, 9999px, 12px, 0); }
+        45% { clip: rect(35px, 9999px, 98px, 0); }
+        50% { clip: rect(3px, 9999px, 48px, 0); }
+        55% { clip: rect(100px, 9999px, 2px, 0); }
+        60% { clip: rect(72px, 9999px, 51px, 0); }
+        65% { clip: rect(8px, 9999px, 75px, 0); }
+        70% { clip: rect(41px, 9999px, 20px, 0); }
+        75% { clip: rect(93px, 9999px, 83px, 0); }
+        80% { clip: rect(51px, 9999px, 70px, 0); }
+        85% { clip: rect(10px, 9999px, 6px, 0); }
+        90% { clip: rect(8px, 9999px, 34px, 0); }
+        95% { clip: rect(25px, 9999px, 14px, 0); }
+        100% { clip: rect(69px, 9999px, 85px, 0); }
+      }
+
+      @keyframes glitch-anim-2 {
+        0% { clip: rect(2px, 9999px, 98px, 0); }
+        5% { clip: rect(48px, 9999px, 43px, 0); }
+        10% { clip: rect(10px, 9999px, 5px, 0); }
+        15% { clip: rect(61px, 9999px, 4px, 0); }
+        20% { clip: rect(34px, 9999px, 7px, 0); }
+        25% { clip: rect(46px, 9999px, 42px, 0); }
+        30% { clip: rect(91px, 9999px, 49px, 0); }
+        35% { clip: rect(32px, 9999px, 37px, 0); }
+        40% { clip: rect(28px, 9999px, 73px, 0); }
+        45% { clip: rect(8px, 9999px, 49px, 0); }
+        50% { clip: rect(100px, 9999px, 57px, 0); }
+        55% { clip: rect(3px, 9999px, 15px, 0); }
+        60% { clip: rect(21px, 9999px, 4px, 0); }
+        65% { clip: rect(9px, 9999px, 7px, 0); }
+        70% { clip: rect(78px, 9999px, 2px, 0); }
+        75% { clip: rect(30px, 9999px, 9px, 0); }
+        80% { clip: rect(42px, 9999px, 59px, 0); }
+        85% { clip: rect(8px, 9999px, 60px, 0); }
+        90% { clip: rect(64px, 9999px, 9px, 0); }
+        95% { clip: rect(14px, 9999px, 7px, 0); }
+        100% { clip: rect(3px, 9999px, 30px, 0); }
+      }
+
+      /* --- Experience Timeline --- */
+      .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background-image: linear-gradient(to bottom, var(--primary-color), #3b82f6, #8b5cf6);
+        box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+        }
+        to {
+          box-shadow: 0 0 20px #3b82f6, 0 0 30px #3b82f6;
+        }
+      }
+
+      .timeline-item {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+      
+      .timeline-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      .timeline-node {
+        position: absolute;
+        left: 50%;
+        top: 20px;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 20px;
+        background-color: var(--bg-color);
+        border: 4px solid var(--primary-color);
+        border-radius: 50%;
+        z-index: 10;
+        box-shadow: 0 0 10px var(--primary-color);
+        animation: pulse-node 2s infinite;
+      }
+      
+      @keyframes pulse-node {
+        0% {
+          transform: translateX(-50%) scale(0.95);
+          box-shadow: 0 0 0 0 rgba(0, 191, 255, 0.7);
+        }
+        70% {
+          transform: translateX(-50%) scale(1);
+          box-shadow: 0 0 0 10px rgba(0, 191, 255, 0);
+        }
+        100% {
+          transform: translateX(-50%) scale(0.95);
+          box-shadow: 0 0 0 0 rgba(0, 191, 255, 0);
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
